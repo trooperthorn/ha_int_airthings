@@ -2,6 +2,24 @@
 
 Dated decisions with the alternative rejected and why.
 
+## 2026-12-06: An unreachable device raises UpdateFailedUnreachable
+
+Core 2026.12 adds `UpdateFailedUnreachable`, a subclass of `UpdateFailed` that the coordinator
+logs once at info level, as `<name> is unavailable: <message>`, instead of at error level
+(developer blog 2026-11-13, "Log unreachable devices at info level with
+UpdateFailedUnreachable"). The coordinator raises it in three cases, because in each the device
+was not reached: Home Assistant has no connectable Bluetooth device for the address, so no
+adapter or proxy can see it; `establish_connection` gives up, which it does by raising
+`BleakNotFoundError`, `BleakConnectionError`, `BleakAbortedError` or
+`BleakOutOfConnectionSlotsError` (bleak-retry-connector 4.7.1); or a request gets no answer in
+time (`TimeoutError`). Before this change the connection errors were not caught at all, so core
+logged every failed poll as an unexpected error with a traceback. A reply that fails validation
+(`AirthingsBleError`) means the device answered, so it stays `UpdateFailed` and logs at error
+level.
+
+Rejected: treating every `BleakError` as unreachable, because `BleakCharacteristicNotFoundError`
+and `BleakGATTProtocolError` come from a device that answered.
+
 ## 2026-11-23: Test harness is pytest-homeassistant, pinned with core
 
 `pytest-homeassistant-custom-component` stopped at 0.13.375 (core 2026.10.4); its
