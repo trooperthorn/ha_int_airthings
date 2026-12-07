@@ -25,8 +25,11 @@ jobs:
       # the two pins in that file must name the same version or pip fails.
       - name: Install the test harness
         run: pip install -r requirements_test.txt
+      # Fails unless homeassistant and pytest-homeassistant are both the pinned
+      # release and Python is a 3.14 release no older than 3.14.2, the floor
+      # that core 2026.12 requires.
       - name: Verify runtime versions
-        run: python -c "from importlib.metadata import version; import sys; print(version('homeassistant')); assert version('homeassistant') == '2026.11.1'; assert version('pytest-homeassistant') == '2026.11.1'; assert sys.version_info[:2] == (3, 14)"
+        run: python -c "from importlib.metadata import version; import sys; print(version('homeassistant')); sys.exit(version('homeassistant') != '2026.12.0' or version('pytest-homeassistant') != '2026.12.0' or sys.version_info[:2] != (3, 14) or sys.version_info < (3, 14, 2))"
       - name: Run the suite
         run: pytest tests/ -q
       - name: Lint
