@@ -114,11 +114,30 @@ repo and HACS default store once stable.
 
 ## Installation
 
-Via HACS (custom repository) or manually: copy
-`custom_components/airthings_local/` into your Home Assistant `config/custom_components/`
-directory and restart. Devices are discovered automatically via Home
-Assistant's Bluetooth integration; supported models: Wave, Wave Mini,
-Wave Plus, Wave Radon (Wave 2), Wave Enhance, Corentium Home 2.
+Requires Home Assistant 2026.12.0 or later.
+
+<!-- ha-marketplace:exclude-start -->
+### Marketplace
+
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=trooperthorn&repository=ha_int_airthings&category=integration)
+
+1. Open the link above. The Marketplace (Settings -> Marketplace) offers to
+   add this repository as a custom repository, which needs a GitHub
+   connection.
+2. Install **Airthings BLE**. A first install loads without a restart; an
+   update asks for one.
+
+### Manual
+
+Copy `custom_components/airthings_local/` into your Home Assistant
+`config/custom_components/` directory and restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
+
+### Setup
+
+Devices are discovered automatically via Home Assistant's Bluetooth
+integration; supported models: Wave, Wave Mini, Wave Plus, Wave Radon
+(Wave 2), Wave Enhance, Corentium Home 2.
 
 ## Development
 

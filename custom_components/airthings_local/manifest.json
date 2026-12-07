@@ -23,10 +23,16 @@
       "service_uuid": "b42e90a2-ade7-11e4-89d3-123b93f75cba"
     }
   ],
+  "categories": [
+    "sensors.air_quality"
+  ],
   "codeowners": [
     "@trooperthorn"
   ],
   "config_flow": true,
+  "connectivity": [
+    "bluetooth"
+  ],
   "dependencies": [
     "bluetooth_adapters"
   ],
@@ -40,5 +46,5 @@
     "bleak-retry-connector>=4.7.0,<5",
     "cbor2==6.1.4"
   ],
-  "version": "2026.10.08.1"
+  "version": "2026.12.07.1"
 }
