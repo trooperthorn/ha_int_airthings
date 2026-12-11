@@ -4,8 +4,8 @@
 # supplies the packages homeassistant.components.bluetooth/usb import
 # (serialx, aiousbwatcher, habluetooth, ...) at the versions core tests with.
 # Bump this pin and the homeassistant pin below together, to the same version.
-pytest-homeassistant[bluetooth]==2026.12.0
-homeassistant==2026.12.0
+pytest-homeassistant[bluetooth]==2026.12.1
+homeassistant==2026.12.1
 mypy>=2.4.1
 ruff>=0.17.6
 # Imported at module level by the integration's Atom client.
