@@ -29,7 +29,7 @@ jobs:
       # release and Python is a 3.14 release no older than 3.14.2, the floor
       # that core 2026.12 requires.
       - name: Verify runtime versions
-        run: python -c "from importlib.metadata import version; import sys; print(version('homeassistant')); sys.exit(version('homeassistant') != '2026.12.0' or version('pytest-homeassistant') != '2026.12.0' or sys.version_info[:2] != (3, 14) or sys.version_info < (3, 14, 2))"
+        run: python -c "from importlib.metadata import version; import sys; print(version('homeassistant')); sys.exit(version('homeassistant') != '2026.12.2' or version('pytest-homeassistant') != '2026.12.2' or sys.version_info[:2] != (3, 14) or sys.version_info < (3, 14, 2))"
       - name: Run the suite
         run: pytest tests/ -q
       - name: Lint
