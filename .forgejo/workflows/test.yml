@@ -1,0 +1,47 @@
+name: Test
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+# A new push to a pull request cancels its outdated run. Every other run gets its
+# own group. The name is literal because github.workflow names the caller when
+# release.yml reuses a workflow.
+concurrency:
+  group: test-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  pytest:
+    name: pytest (Python 3.14)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: https://github.com/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: https://github.com/actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements_test.txt
+      # Pins live in requirements_test.txt so Dependabot can update them.
+      # pytest-homeassistant pins the exact matching homeassistant release, so
+      # the two pins in that file must name the same version or pip fails.
+      - name: Install the test harness
+        run: pip install -r requirements_test.txt
+      # Fails unless homeassistant and pytest-homeassistant are both the pinned
+      # release and Python is a 3.14 release no older than 3.14.2, the floor
+      # that core 2026.12 requires.
+      - name: Verify runtime versions
+        run: python -c "from importlib.metadata import version; import sys; print(version('homeassistant')); sys.exit(version('homeassistant') != '2026.12.4' or version('pytest-homeassistant') != '2026.12.4' or sys.version_info[:2] != (3, 14) or sys.version_info < (3, 14, 2))"
+      - name: Run the suite
+        run: pytest tests/ -q
+      - name: Lint
+        run: ruff check custom_components/airthings_local tests
+      - name: Type check
+        run: mypy --python-version 3.14 custom_components/airthings_local/
